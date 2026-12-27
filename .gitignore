@@ -1,0 +1,4 @@
+/build/
+/build-*/
+/sdkconfig.old
+/tests/test_nrf24_diag
