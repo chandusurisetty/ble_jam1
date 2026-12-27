@@ -1,0 +1,2 @@
+source /home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/bootloader/gdbinit/symbols
+source /home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/bootloader/gdbinit/connect

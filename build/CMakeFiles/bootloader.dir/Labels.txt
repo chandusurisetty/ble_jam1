@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+/home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/CMakeFiles/bootloader
+/home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/CMakeFiles/bootloader.rule
+/home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/CMakeFiles/bootloader-complete.rule
+/home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+/home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+/home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+/home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+/home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+/home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+/home/chandu/Documents/Projects/Electronic/ble_jam/ble_jam1/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule
