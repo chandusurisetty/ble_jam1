@@ -9,13 +9,19 @@
 
 static const char *TAG = "NRF24_DIAG";
 
-enum {
-    PIN_SCK = 12, PIN_MISO = 13, PIN_MOSI = 11,
-    NRF1_CE = 17, NRF1_CSN = 18,
-    NRF2_CE = 6, NRF2_CSN = 7,
+enum
+{
+    PIN_SCK = 12,
+    PIN_MISO = 13,
+    PIN_MOSI = 11,
+    NRF1_CE = 4,
+    NRF1_CSN = 5,
+    NRF2_CE = 6,
+    NRF2_CSN = 7,
 };
 
-typedef struct {
+typedef struct
+{
     int number;
     gpio_num_t ce;
     int csn;
@@ -36,29 +42,35 @@ static int read_register(void *ctx, uint8_t reg, uint8_t *value)
         .tx_data = {(uint8_t)(reg & 0x1f), 0xff},
     };
     esp_err_t err = spi_device_transmit(radio->dev, &t);
-    if (err == ESP_OK) *value = t.rx_data[1];
+    if (err == ESP_OK)
+        *value = t.rx_data[1];
     return err;
 }
 
 static void check_radio(radio_t *radio)
 {
-    if (!radio->dev) return;
+    if (!radio->dev)
+        return;
     nrf24_snapshot_t s = {0};
     int io_error = 0;
     nrf24_diag_result_t result = nrf24_diag_read(read_register, radio, &s, &io_error);
-    if (result == NRF24_DIAG_IO_ERROR) {
+    if (result == NRF24_DIAG_IO_ERROR)
+    {
         ESP_LOGE(TAG, "Radio %d: SPI transfer failed: %s", radio->number,
                  esp_err_to_name((esp_err_t)io_error));
         return;
     }
 
     ESP_LOGI(TAG, "Radio %d CE=%d CSN=%d: STATUS=%02X CONFIG=%02X "
-             "SETUP_AW=%02X RF_CH=%02X RF_SETUP=%02X FIFO_STATUS=%02X",
+                  "SETUP_AW=%02X RF_CH=%02X RF_SETUP=%02X FIFO_STATUS=%02X",
              radio->number, (int)radio->ce, radio->csn,
              s.status, s.config, s.setup_aw, s.rf_ch, s.rf_setup, s.fifo_status);
-    if (result == NRF24_DIAG_OK) {
+    if (result == NRF24_DIAG_OK)
+    {
         ESP_LOGI(TAG, "Radio %d: plausible register response (SPI only)", radio->number);
-    } else {
+    }
+    else
+    {
         ESP_LOGW(TAG, "Radio %d: invalid register response; check wiring and power",
                  radio->number);
     }
@@ -89,7 +101,8 @@ void app_main(void)
     ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &buscfg, SPI_DMA_DISABLED));
 
     unsigned attached = 0;
-    for (unsigned i = 0; i < sizeof(radios) / sizeof(radios[0]); ++i) {
+    for (unsigned i = 0; i < sizeof(radios) / sizeof(radios[0]); ++i)
+    {
         spi_device_interface_config_t cfg = {
             .clock_speed_hz = 4000000,
             .mode = 0,
@@ -97,14 +110,18 @@ void app_main(void)
             .queue_size = 1,
         };
         esp_err_t err = spi_bus_add_device(SPI2_HOST, &cfg, &radios[i].dev);
-        if (err != ESP_OK) {
+        if (err != ESP_OK)
+        {
             radios[i].dev = NULL;
             ESP_LOGE(TAG, "Radio %d: attach failed: %s", radios[i].number, esp_err_to_name(err));
-        } else {
+        }
+        else
+        {
             ++attached;
         }
     }
-    if (!attached) {
+    if (!attached)
+    {
         ESP_LOGE(TAG, "No SPI devices attached");
         ESP_ERROR_CHECK(spi_bus_free(SPI2_HOST));
         return;
@@ -112,8 +129,10 @@ void app_main(void)
 
     vTaskDelay(pdMS_TO_TICKS(200));
     ESP_LOGI(TAG, "Dual radio read-only diagnostics; no RF transmission requested");
-    for (;;) {
-        for (unsigned i = 0; i < sizeof(radios) / sizeof(radios[0]); ++i) {
+    for (;;)
+    {
+        for (unsigned i = 0; i < sizeof(radios) / sizeof(radios[0]); ++i)
+        {
             check_radio(&radios[i]);
         }
         vTaskDelay(pdMS_TO_TICKS(5000));
